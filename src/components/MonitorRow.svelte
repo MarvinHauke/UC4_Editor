@@ -1,5 +1,5 @@
 <script lang="ts">
-  // One monitor row (plan 0008 decision 34). Closed: UC4 chip · message · channel · value · "→" once mapped · [Map] (hover, focus, last moved).
+  // One monitor row (plan 0008 decision 34). Closed: UC4 chip · message · channel · value · "→" once mapped · [Map] always, quiet, on the first line, open or closed.
   // Click on the row, or Enter on its message button, opens it: the control name(s) with Show and Pin, the input, a pair's parts, ✕.
   import type { LiveRow, Match } from '../live/index.ts';
   import { whereWord } from '../app/liveView.ts';
@@ -54,16 +54,12 @@
   <button type="button" class="pick" aria-expanded={open} data-help={open ? 'Close the details of this row' : 'Details: the other matches, Pin and the input'}
     onclick={() => { ontoggle?.(); }}>{@render cells()}</button>
   {#if row.mappedTo}<span class="mapped" title={full} aria-hidden="true">→</span>{/if}
-  {#if !open}{@render mapBtn()}{/if}
+  {@render mapBtn()}
 
   {#if open}
     <div class="details">
       <p class="src">
         <span><span class="where">From</span>&#32;{row.isUc4 ? 'the UC4' : source}</span>
-        {#if onmap}
-          <button type="button" class="act mapbtn" class:on={armed} aria-pressed={armed} aria-label={armed ? 'Cancel Map' : 'Map to a control'}
-            data-help={armed ? 'Map is armed: click a control, or move one on the UC4 · Esc or this button cancels' : 'Map: then click a control, or move one on the UC4, and it sends this message'} onclick={onmap}>{armed ? 'Cancel' : 'Map'}</button>
-        {/if}
       </p>
       {#if row.mappedTo}
         <p class="mapline">
@@ -119,17 +115,15 @@
   .mapline { display: grid; grid-template-columns: minmax(0, 1fr) 46px; align-items: center; gap: var(--space-2); min-height: 28px; margin: 0; }
   .reset { flex: none; min-width: 24px; padding: 0 var(--space-1); font-family: var(--font); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  /* [Map] is a text button over the right end of the row (the band runs behind it); on the hovered, focused, armed and last-moved row. */
-  .map { position: absolute; top: 2px; right: var(--space-1); box-sizing: border-box; height: 24px; min-width: 46px; padding: 0 var(--space-1); font: inherit; font-family: var(--font); color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; opacity: 0; }
-  .map:hover { background: var(--accent-soft); }
+  /* [Map] is always there, quiet: a text button over the right end of the row on its first line (the band runs behind it). Muted text on --surface-2
+     (opaque, so the contrast does not depend on the row's background); hover and keyboard focus bring the normal text colour; armed shows a blue "Cancel".
+     One fixed width (46px, as Show, Pin and ✕, decision 25) fits both words, so neither edge moves when arming. */
+  .map { position: absolute; top: 2px; right: var(--space-1); box-sizing: border-box; height: 24px; width: 46px; padding: 0; font: inherit; font-family: var(--font); color: var(--text-muted); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; }
+  .map:hover, .map:focus-visible { color: var(--text); background: var(--accent-soft); }
   .map.on { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
   .map:focus-visible { outline: none; border-color: var(--accent); box-shadow: var(--focus-ring); }
-  .row:hover .map, .row:has(:focus-visible) .map, .row.moved .map, .row.armed .map, .row.next .map, .map:focus-visible { opacity: 1; }
-  @media (prefers-reduced-motion: no-preference) { .map { transition: opacity 120ms; } }
   .details { grid-column: 1 / -1; padding: var(--space-1) 0 var(--space-2) var(--space-1); font-family: var(--font); cursor: default; }
-  .src { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 28px; margin: 0; overflow: hidden; white-space: nowrap; }
-  .src .mapbtn { flex: none; width: 46px; padding: 0 var(--space-1); }
-  .src .mapbtn.on { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+  .src { min-height: 28px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 28px; }
   .where { color: var(--text-muted); }
   .parts { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; }
   .alts { margin: 0; padding: 0; list-style: none; }
