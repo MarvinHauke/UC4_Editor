@@ -647,9 +647,8 @@ Cut 2026-11-26 (`/to-tickets`, approved by the user). Tracer bullets; each names
 
 22. **Map stays put, on every row** (decisions 38, 39) — done 2026-11-30: uc4-ui (`89014a5`; reviewed; whole browser list
    run by the architect: edges, keys, messages, long rows, 1024 px, both themes).
-23. **Cancel told from the frame, quiet row buttons** (decisions 40, 41) — in work: uc4-ui · blocked by: 22 · browser list:
-    Show, Pin, Unpin and ✕ against Map at rest, hovered and focused; armed row closed and
-    open, plain and moved, in both themes; hover and focus on Cancel visible; nothing moves when arming.
+23. **Cancel told from the frame, quiet row buttons** (decisions 40, 41) — done 2026-11-30: uc4-ui (`9486e73`; reviewed with
+   screenshots; browser-checked by the architect; not seen on the final code: 1024 px in light, armed open in light).
 
 ## Out of scope
 

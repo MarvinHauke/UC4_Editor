@@ -13,7 +13,8 @@ user can do; buttons may look more alike.
 
 1. **Shared button style.** 15 Svelte files style `button` themselves; the only shared stylesheet is
    `src/app/tokens.css` (tokens). Propose a few named variants (inventory first), with focus ring, hover, disabled,
-   wrapping and size in one place, judged with `uc4-ui-design`.
+   wrapping and size in one place, judged with `uc4-ui-design`. Include the hover fill on an accent row: it equals the
+   row's background there, so Cancel's hover is near-invisible (reviewer, 2026-11-30).
 2. **One `FakeInput`.** `src/app/devMidi.ts` and `tests/midi/fakeMidi.ts` each have one. They differ: the tests' also
    counts `open()` calls and listeners, sends raw data and allows a null name. Propose one class with the tests'
    extras, still never in a production build. Let `?midi=fake` also start
