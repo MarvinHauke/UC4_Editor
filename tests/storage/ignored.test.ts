@@ -257,3 +257,22 @@ test('an ignored entry saved before the signature existed still matches, and tak
   await again.whenSaved();
   assert.match(storage.ignoredText()!, /"signature":"/);
 });
+
+test('historyStep: ignore, unignore and their undo are +1 each; the configuration object stays; a repeat is +0', async () => {
+  const { lib } = await open();
+  collide(lib);
+  const step = () => lib.getState().historyStep;
+  const [w] = open_(lib);
+  assert.ok(w);
+  const config = lib.getState().configuration;
+  const s0 = step();
+  lib.ignore([w]);
+  assert.equal(step(), s0 + 1);
+  assert.equal(lib.getState().configuration, config);
+  lib.ignore([w]); // already ignored
+  assert.equal(step(), s0 + 1);
+  lib.unignore(lib.getState().warnings.find((x) => x.state === 'ignored')!);
+  assert.equal(step(), s0 + 2);
+  lib.undo();
+  assert.equal(step(), s0 + 3);
+});

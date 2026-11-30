@@ -134,6 +134,8 @@ export interface LibraryState {
   dumpLinks: Record<string, string>;
   /** The last send per slot (1–18): when, and the backup `SndA` it named. Offers Restore next to "Sent SE05". Not part of the uc4-config JSON. */
   lastSends: Record<number, SentInfo>;
+  /** Rises by one on every push to the undo history, undo and redo, on nothing else. In memory only, never saved. */
+  historyStep: number;
   canUndo: boolean;
   canRedo: boolean;
   saveStatus: SaveStatus;
@@ -555,6 +557,7 @@ function createLibrary(
     dumps: [],
     dumpLinks: {},
     lastSends: {},
+    historyStep: 0,
     canUndo: false,
     canRedo: false,
     saveStatus: blocked ? 'failed' : 'saved',
@@ -626,7 +629,7 @@ function createLibrary(
     const current = collisions(next);
     ignored = pruneIgnored(ignored, current); // an ignored entry lapses when either control's message set changes
     publish({
-      ...state, configuration: next, ...derived(next, current), ...dumpFields(), canUndo: true, canRedo: false,
+      ...state, configuration: next, ...derived(next, current), ...dumpFields(), historyStep: state.historyStep + 1, canUndo: true, canRedo: false,
       ...(nextSelection ? { selection: nextSelection } : {}),
       ...(message ? { message } : { message: undefined }),
     });
@@ -679,7 +682,7 @@ function createLibrary(
     undoStack = [...undoStack, { configuration: state.configuration, marks, links, ignored }].slice(-historyLimit);
     redoStack = [];
     ignored = next;
-    publish({ ...state, ...derived(state.configuration), canUndo: true, canRedo: false, message });
+    publish({ ...state, ...derived(state.configuration), historyStep: state.historyStep + 1, canUndo: true, canRedo: false, message });
     saveNow();
     return result(message);
   };
@@ -689,7 +692,7 @@ function createLibrary(
     if (JSON.stringify(next) === JSON.stringify(state.selection)) return result();
     undoStack = [...undoStack, { configuration: state.configuration, marks, links, ignored, selection: state.selection }].slice(-historyLimit);
     redoStack = [];
-    publish({ ...state, selection: next, canUndo: true, canRedo: false, message: undefined });
+    publish({ ...state, selection: next, historyStep: state.historyStep + 1, canUndo: true, canRedo: false, message: undefined });
     return result();
   };
   const clamp = (selection: Selection): Selection =>
@@ -1478,7 +1481,7 @@ function createLibrary(
     publish({
       ...state, configuration, ...derived(configuration), ...dumpFields(),
       selection: clamp(selection ?? state.selection),
-      canUndo: undoStack.length > 0, canRedo: redoStack.length > 0, message: undefined,
+      historyStep: state.historyStep + 1, canUndo: undoStack.length > 0, canRedo: redoStack.length > 0, message: undefined,
     });
     if (!unchanged) saveNow();
     return result();

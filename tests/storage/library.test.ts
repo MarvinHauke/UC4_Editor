@@ -948,3 +948,49 @@ test('setControl refuses only problems the edit introduces, not an existing unre
   // an edit that adds a new problem is still refused
   assert.ok(lib.setControl(enc(id), { ...old, label: 'x', channel: 99 } as never).message);
 });
+
+// --- history step counter (plan 0008 decision 43) ---
+test('historyStep rises by one on every history push, undo and redo, and on nothing else', async () => {
+  const { lib } = await open();
+  const step = () => lib.getState().historyStep;
+  const id = firstId(lib);
+  assert.equal(step(), 0);
+  lib.undo(); // nothing to undo
+  lib.redo(); // nothing to redo
+  assert.equal(step(), 0);
+  lib.select({ encoderGroup: 2 }); // plain select
+  lib.select({ setupId: 'nope' }, { asStep: true }); // refused
+  lib.select({ encoderGroup: 2 }, { asStep: true }); // no change
+  lib.setControl({ ...enc(id), index: 99 }, lib.getState().configuration.setups[0]!.encoderGroups[0]!.encoders[0]!); // refused edit
+  lib.keepDump(new Uint8Array([1, 2, 3]), 'file'); // not a history step
+  assert.equal(step(), 0);
+  const base = step();
+  lib.select({ encoderGroup: 3 }, { asStep: true }); // selectStep
+  assert.equal(step(), base + 1);
+  lib.setSetupName(id, 'x'); // commit
+  assert.equal(step(), base + 2);
+  await lib.whenSaved(); // saving
+  assert.equal(step(), base + 2);
+  lib.undo();
+  assert.equal(step(), base + 3);
+  lib.redo();
+  assert.equal(step(), base + 4);
+  lib.resetAll(); // commit
+  assert.equal(step(), base + 5);
+  lib.resetAll(); // already factory: no change
+  assert.equal(step(), base + 5);
+});
+
+test('historyStep: setup reset and whole-file import go through commit', async () => {
+  const { lib } = await open();
+  const step = () => lib.getState().historyStep;
+  lib.setSetupName(firstId(lib), 'x');
+  const before = step();
+  lib.resetSetup(firstId(lib));
+  assert.equal(step(), before + 1);
+  const whole = lib.exportWhole();
+  assert.ok(whole.file);
+  const imp = lib.importFile(whole.file.text);
+  assert.notEqual(imp.status, 'refused');
+  assert.equal(step(), before + 2);
+});
