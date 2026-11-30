@@ -499,6 +499,20 @@ Facts the design rests on: the listen check (2026-11-16, below); the type lists 
     at rest, brighter on hover and keyboard focus only; the frame alone marks the armed row. Supersedes the last
     sentence of 41 and the `--text` of 40.
 
+43. **Map speaks in the status bar, not in a card** (user, 2026-11-30, from a screenshot; details architect, agreed): the
+    strips above the monitor for an armed Map and for its result go. Why: the armed strip pushed the rows 98 px down
+    and repeated the row (frame, Cancel).
+    - **Armed:** the help line reads "Map CC 112 ch 1: click a control, or move one on the UC4 · Esc cancels" and keeps
+      it whatever the mouse is over, in normal text with an accent mark. Only over a control that can't take the
+      message does it show the reason, then the instruction again.
+    - **Result:** "FAd1 · FG1 now sends CC 112 ch 1" with Undo as its own item in the status bar, so the help line keeps
+      answering the mouse; until the next change or the next Map, as before. A refusal shows there in `--danger`.
+      Other senders as "also sent by 2", their names and the notes on hover and keyboard focus. A switch offer shown in
+      the status bar (Connections folded) takes the result's place.
+    - **"already sends"** whenever the control's configuration didn't change, also when the selection moved.
+    - The armed Cancel drops `aria-pressed` (a screen reader said "Cancel Map, pressed").
+    - The switch offer and its Back note stay above the list.
+
 ## Open questions
 
 Hints from the UC4 Configurator, not evidence ([other editors](../reference/other-uc4-editors.md), item 4): it
@@ -655,6 +669,10 @@ Cut 2026-11-26 (`/to-tickets`, approved by the user). Tracer bullets; each names
    screenshots; browser-checked by the architect; 1024 px and armed open in light seen with step 24).
 24. **Cancel as quiet as Map** (decision 42) — done 2026-11-30: uc4-ui (`7e94616`; reviewed with screenshots; browser-checked
    by the architect; hover and focus in light not repeated: they are Map's own rule now).
+25. **Map in the status bar** (decision 43) — in work: uc4-ui · blocked by: 24 · checks: unit tests for the help line's priority
+    and "already sends"; browser list: rows don't move on Map, mapping, refusal, Undo and Cancel (px); instruction kept
+    while hovering elsewhere, reason over a dimmed control; result with also-sent-by names on hover and focus, Undo by
+    mouse and keyboard; Map by touch; Esc; with Connections folded and an offer; longest texts at 1024 px; both themes.
 
 ## Out of scope
 
