@@ -506,9 +506,13 @@ Facts the design rests on: the listen check (2026-11-16, below); the type lists 
       it whatever the mouse is over, in normal text with an accent mark. Only over a control that can't take the
       message does it show the reason, then the instruction again.
     - **Result:** "FAd1 · FG1 now sends CC 112 ch 1" with Undo as its own item in the status bar, so the help line keeps
-      answering the mouse; until the next change or the next Map, as before. A refusal shows there in `--danger`.
+      answering the mouse; until the next change or the next Map (the 12 s timer goes: Undo shouldn't vanish). A refusal shows there in `--danger`.
       Other senders as "also sent by 2", their names and the notes on hover and keyboard focus. A switch offer shown in
       the status bar (Connections folded) takes the result's place.
+    - **Order of the help line** (architect, 2026-11-30, reviewer's finding): save failure, then Map while armed (the
+      reason over a dimmed control, the result's full text while it is hovered or focused, else the instruction), then
+      store messages, hover help, idle. Why: store messages stay until the next command and would hide the
+      instruction. Cost: a file note that arrives while Map is armed shows once it ends.
     - **"already sends"** whenever the control's configuration didn't change, also when the selection moved.
     - The armed Cancel drops `aria-pressed` (a screen reader said "Cancel Map, pressed").
     - The switch offer and its Back note stay above the list.
