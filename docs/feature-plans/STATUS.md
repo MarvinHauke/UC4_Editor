@@ -17,7 +17,7 @@ _Last updated: 2026-11-30 (0014 draft, done rule, 0008 browser checks open). Bef
   the dump guide (`?midi=fake` is always connected); its step is not done. Nits found: Map says "now sends" when only
   the selection moved; "The file has 1 problem. They are loaded…" and "1 problem found; they are marked". Later: monitor sorting (decision 25 Q5), a control label field,
   DAW feedback, Learn, check mode (decisions 16, 9, 19).
-- **0008 step 23** (decision 40, Cancel not blue): uc4-ui, local.
+- **0008 step 23** (decisions 40–41, Cancel not blue, quiet row buttons): uc4-ui, local.
 - **0008 step 22** done (`89014a5`, Map on every row), local. Waits for the user: the Map card pushes the rows 98 px down
   (proposal: no card while armed, result line below the list); a fake mode that starts unconnected or denied, for the
   Connect check; the two wording nits; the push to PR #2.

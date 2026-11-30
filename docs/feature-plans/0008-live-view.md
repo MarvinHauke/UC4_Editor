@@ -172,7 +172,8 @@ before it sends them, and the accepted ones are **waived**.
 - **Browser** (architect, MIDI stub): monitor rows, resize, Map with click and dimming, undo, Send dialog warnings.
   **Hardware list** (user, listen only): moving controls lights them, Map by touch, the switch offer.
 
-#23. **Cancel told from the frame** (decision 40) — in work: uc4-ui · blocked by: 22 · browser list: armed row closed and
+#23. **Cancel told from the frame, quiet row buttons** (decisions 40, 41) — in work: uc4-ui · blocked by: 22 · browser list:
+    Show, Pin, Unpin and ✕ against Map at rest, hovered and focused; armed row closed and
     open, plain and moved, in both themes; hover and focus on Cancel visible; nothing moves when arming.
 
 ## Out of scope
@@ -493,6 +494,10 @@ Facts the design rests on: the listen check (2026-11-16, below); the type lists 
     armed row keeps its accent frame; its Cancel has the look of Show and Pin (`--surface-2`, `--border`, `--text`).
     Why: button and frame touch and had one colour, so the button couldn't be told from the frame. Rejected: keeping
     the blue button and dropping the frame (the frame marks the whole open row). Supersedes "armed stays blue" in 39.
+
+41. **The open row's buttons are as quiet as Map** (Show: user, 2026-11-30, from a screenshot; Pin, Unpin and ✕ with it:
+    architect, they share its column and style): muted text at rest, `--text` and the hover fill on hover and keyboard
+    focus. Cancel stays at `--text`: it is the one active button of an armed row.
 
 ## Open questions
 
