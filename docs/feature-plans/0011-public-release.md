@@ -1,6 +1,6 @@
 # 0011 — Public release on GitHub Pages
 
-_Stage: in work — steps 2, 3, 4, 6 done; 1 (PR #2) with the user; 5 after Q47._
+_Stage: in work — steps 1, 2, 3, 4, 6 done; 5 after Q47._
 _Owner: architect · uc4-ui (app), uc4-docs (guide) · Depends on: 0009, 0010_
 
 ## Problem

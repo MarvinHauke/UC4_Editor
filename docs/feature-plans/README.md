@@ -25,6 +25,7 @@ Stages: **draft** → **grilled** → **decided** (spec + steps) → **in work**
 | [0011](0011-public-release.md) | Public release: editor and guide on GitHub Pages, public repo | decided (Q41–Q46); steps 1–5 in work | architect, uc4-ui, uc4-docs |
 | [0012](0012-onboarding.md) | Onboarding: the six areas in the guide and a first-run tour | built locally; waits for the user's try-out | uc4-ui, uc4-docs |
 | [0013](0013-cc-tables.md) | CC tables for instruments: names in the monitor, fetched on demand | draft, after 0008 | uc4-model, uc4-ui |
+| [0014](0014-codebase-design.md) | Codebase design: shared button style, one fake input, module splits | draft, after 0008 | uc4-ui, uc4-model |
 
 ## Next, in dependency order
 
@@ -39,5 +40,5 @@ Stages: **draft** → **grilled** → **decided** (spec + steps) → **in work**
 7. 0005 send, behind the safety rules → **Milestone 4: write the device.** Built 2026-11-18.
 8. 0009 user guide, then the hosting decision and the mail to Faderfox.
 9. 0007 `.zip` archive.
-10. 0008 live view (grilled 2026-11-26), then 0013 CC tables.
+10. 0008 live view (grilled 2026-11-26), then 0014 codebase design and 0013 CC tables (order open).
 Later (0001 phases 2–3): backend, other Faderfox devices.

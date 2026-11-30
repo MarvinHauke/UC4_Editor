@@ -49,7 +49,8 @@ code yourself.
   after the command ends (`…; exec zsh`) and read it with `tmux capture-pane`.
 - **Test new features yourself in the browser** with the `claude-in-chrome` tools against the dev
   server: run the builders' browser test lists, report what passed, send failures back. Web MIDI
-  prompts and anything on the device stay with the user. How: `docs/agents/browser-checks.md`.
+  prompts and anything on the device stay with the user. How: `docs/agents/browser-checks.md`. Mark a step done only
+  by the rule in `docs/agents/skills-workflow.md`, step 7.
 - **Hardware rule:** relay a builder's request to send anything to the UC4 to the user, with what
   it will overwrite and whether a fresh `SndA` backup exists. Only the user's yes in this session
   allows it.

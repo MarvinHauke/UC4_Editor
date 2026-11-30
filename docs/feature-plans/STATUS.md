@@ -5,20 +5,21 @@ The order of features is in the [plan index](README.md#next-in-dependency-order)
 plans; protocol facts in `docs/protocol/uc4-sysex.md`. Finished work is in the git history, not here: when an item is
 done, delete it (pruned 2026-11-26, retro).
 
-_Last updated: 2026-11-27 (0008 PR #2 open; retro next). Before: 2026-11-27 (0008 steps 20–21 done; retro next). Before: 2026-11-27 (0008 steps 13–19 done; code review queued). Before: 2026-11-26 (0008 live view built, code-review fixes done; Split removal and the retro's checks in work)._
+_Last updated: 2026-11-30 (0014 draft, done rule, 0008 browser checks open). Before: 2026-11-27 (0008 steps 20–21 done; retro next). Before: 2026-11-27 (0008 steps 13–19 done; code review queued). Before: 2026-11-26 (0008 live view built, code-review fixes done; Split removal and the retro's checks in work)._
 
 ## In work
 
 - **0008 live view** (user, 2026-11-26, branch `feat/live-view`, local): monitor, matching, pins, Follow, switch offer,
   warnings with waivers and the Problems and warnings dialog, Map by click and by touch, clearing a colliding
   mapping (decisions 3–28). Steps 1–12 built and browser-checked; the code review's 9 findings fixed (decision 27);
-  1572 tests. **PR #2** opened 2026-11-27 (user's word), not merged. Not browser-checked: the "● n problems" button, Connect from the dump guide, ✕ on an already-factory
-  control (unit-tested). Later: monitor sorting (decision 25 Q5), a control label field,
+  1572 tests. **PR #2** opened 2026-11-27 (user's word), not merged. **Open browser checks (architect;
+  Chrome extension not connected 2026-11-30):** the "● n problems" button, Connect from the dump guide, ✕ on an
+  already-factory control (unit-tested). Until they are run, the steps they belong to are not done. Later: monitor sorting (decision 25 Q5), a control label field,
   DAW feedback, Learn, check mode (decisions 16, 9, 19).
 - **Local branches, not pushed** (user tries first, 0010 decision 7): `fix/guide-and-dump-overlay` →
   `feat/onboarding` (0012, welcome card `d6b7a9f`) → `feat/compact-dumps` (0010 step 6 in work).
 - **Public:** `MarvinHauke/UC4_Editor` (PR #1 merged and deployed 2026-11-26; the old repo is `UC4_Editor-workshop`).
-  0011: its PR with the user (not opened yet). 0009 user guide built (`ab52ad4`; preview `npm run docs` on :8000).
+  0011: step 1 done (workshop PR #2, merged 2026-11-25). 0009 user guide built (`ab52ad4`; preview `npm run docs` on :8000).
 - **Retro 2026-11-26** done: CI on every push and pull request (`ac1c652`: plan check, lint, test, build),
   `tools/check-plans.ts` (`7696577`), lint green (`a1a2c2e`), one storage-key module with a lint rule (`a664155`),
   "one right edge" and `docs/agents/browser-checks.md` (`5b9a0b3`), STATUS pruned. 0008 step 12 (no Split) done;
@@ -32,20 +33,16 @@ _Last updated: 2026-11-27 (0008 PR #2 open; retro next). Before: 2026-11-27 (000
 - **0008 steps 14–16 done** (`a1b9589`, `edcc82a`, `e15f082`; decisions 31–34).
 - **0008 steps 17–18 done** (`ceca4c7`, `530b1c1`, decision 35); step 19 (headings, Actions column, factory fold) done (`5ff76d5`).
   Later: idea C, ghost labels on the device view and a docked side panel.
-- **Retro 2026-11-27:** branch reviews by uc4-reviewer every few steps and before a PR (`mattpocock-skills:code-review`
-  named outright); UX item 16 and "Long text and narrow widths" in `browser-checks.md`. Next: draft a
-  **codebase-design plan** (user, 2026-11-27): splits for `live/session.ts` (579-line closure) and
-  `storage/library.ts` (1547 lines), and a module-size point for the branch review.
-  Per-edit cost (uc4-model, 2026-11-27, after the CI timeout fixed in `6440aa3`): an edit costs about 7 ms, and
-  `save(config)` takes 5–6 ms of it (far more than `JSON.stringify` alone, 0.7 ms). Validate runs up to 3 times per edit
-  (about 0.8 ms each) and the warnings 1–2 times (about 0.7 ms each).
+- **Retro 2026-11-27:** branch reviews by uc4-reviewer (`mattpocock-skills:code-review` named outright), UX item 16,
+  "Long text and narrow widths" in `browser-checks.md`, and the done rule (user, 2026-11-30: `skills-workflow.md`
+  step 7). CI timeout fixed (`6440aa3`). **Next: grill [0014](0014-codebase-design.md)** (draft).
 - **Later, own plan:** a warning level setting ("hard" turns warnings into errors; user, 2026-11-27).
 
 - **Fixes from the user's /code-review of `feat/live-view`** (2026-11-27) as 0008 steps 20 and 21: done and
   browser-checked (`1c6e53e`, `adfb3c7`, `a61386f`); follow-ups `9bbab4f` (labels wrap, focus after Remove) and
   `c839a36` (value phrases kept on one line); PR #2 open; the retro next. Architect part done: `src/live/` in CLAUDE.md
   and the layer chain; the unasked-for bits kept as 0008 decision 37 ([Map] on the next-to-map row too).
-  Judgement calls for later: `FakeInput` duplicated in devMidi and tests; shared button CSS.
+  Its leftover judgement calls are in 0014.
 
 ## Waiting for the user
 

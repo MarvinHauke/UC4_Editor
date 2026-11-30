@@ -64,7 +64,8 @@ draft ─▶ grill ─▶ spec ─▶ steps ─▶ build ─▶ review ─▶ te
    Every few steps of a long plan, and always before the PR, the architect asks the reviewer for a
    **branch review** (since the branch base, against the whole plan).
 7. **Test** — the architect runs the browser test list; you get a short "try it yourself" list and
-   whatever only you can check (the device).
+   whatever only you can check (the device). **A step is done** when its whole browser list has run;
+   an item that couldn't run goes to STATUS as an open check naming the step (user, 2026-11-30).
 8. **Ship** — when you ask, the architect writes the PR body with `pr` and opens the PR. The plan's
    finished steps shrink to one line; STATUS keeps only open things.
 
