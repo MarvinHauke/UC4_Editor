@@ -116,11 +116,12 @@
   .reset { flex: none; min-width: 24px; padding: 0 var(--space-1); font-family: var(--font); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   /* [Map] is always there, quiet: a text button over the right end of the row on its first line (the band runs behind it). Muted text on --surface-2
-     (opaque, so the contrast does not depend on the row's background); hover and keyboard focus bring the normal text colour; armed shows a blue "Cancel".
+     (opaque, so the contrast does not depend on the row's background); hover and keyboard focus bring the normal text colour.
      One fixed width (46px, as Show, Pin and ✕, decision 25) fits both words, so neither edge moves when arming. */
   .map { position: absolute; top: 2px; right: var(--space-1); box-sizing: border-box; height: 24px; width: 46px; padding: 0; font: inherit; font-family: var(--font); color: var(--text-muted); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; }
   .map:hover, .map:focus-visible { color: var(--text); background: var(--accent-soft); }
-  .map.on { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+  /* Armed "Cancel": --text at rest; surface, border, hover and focus come from .map, so it looks like Show and Pin and stays apart from the row's accent frame (decision 40). */
+  .map.on { color: var(--text); }
   .map:focus-visible { outline: none; border-color: var(--accent); box-shadow: var(--focus-ring); }
   .details { grid-column: 1 / -1; padding: var(--space-1) 0 var(--space-2) var(--space-1); font-family: var(--font); cursor: default; }
   .src { min-height: 28px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 28px; }
@@ -135,7 +136,8 @@
   .pinmark { margin-right: var(--space-1); color: var(--text-muted); }
   .altname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .alts .act { padding: 0 var(--space-1); }
-  .act { box-sizing: border-box; height: 24px; min-width: 24px; padding: 0 var(--space-2); font: inherit; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; }
-  .act:hover { background: var(--accent-soft); }
+  .act { box-sizing: border-box; height: 24px; min-width: 24px; padding: 0 var(--space-2); font: inherit; color: var(--text-muted); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; }
+  /* Quiet like Map (decision 41): muted at rest, normal text and the hover fill on hover and keyboard focus. */
+  .act:hover, .act:focus-visible { color: var(--text); background: var(--accent-soft); }
   .act:focus-visible { outline: none; border-color: var(--accent); box-shadow: var(--focus-ring); }
 </style>
