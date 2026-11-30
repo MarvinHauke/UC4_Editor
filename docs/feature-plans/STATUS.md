@@ -17,7 +17,9 @@ _Last updated: 2026-11-30 (0014 draft, done rule, 0008 browser checks open). Bef
   the dump guide (`?midi=fake` is always connected); its step is not done. Nits found: Map says "now sends" when only
   the selection moved; "The file has 1 problem. They are loaded…" and "1 problem found; they are marked". Later: monitor sorting (decision 25 Q5), a control label field,
   DAW feedback, Learn, check mode (decisions 16, 9, 19).
-- **0008 step 22** (decisions 38–39, Map on every row, on the first line): uc4-ui; waits for the architect's browser check (Chrome extension), on `feat/live-view`, local.
+- **0008 step 22** done (`89014a5`, Map on every row), local. Waits for the user: the Map card pushes the rows 98 px down
+  (proposal: no card while armed, result line below the list); a fake mode that starts unconnected or denied, for the
+  Connect check; the two wording nits; the push to PR #2.
 - **Local branches, not pushed** (user tries first, 0010 decision 7): `fix/guide-and-dump-overlay` →
   `feat/onboarding` (0012, welcome card `d6b7a9f`) → `feat/compact-dumps` (0010 step 6 in work).
 - **Public:** `MarvinHauke/UC4_Editor` (PR #1 merged and deployed 2026-11-26; the old repo is `UC4_Editor-workshop`).
@@ -50,7 +52,7 @@ _Last updated: 2026-11-30 (0014 draft, done rule, 0008 browser checks open). Bef
 
 - **0008:** Ignore and check-line checks by hand (status-bar ✓ item opens the dialog, ignore, reload, the Ignored toggle, `PrGC` widen re-opens, "Send anyway" wording); the hands-on review and the listen-only hardware list; Connect from the dump guide on the real UC4.
 - **Look and size checks:** light theme and 1024 px of the Connections column, the guide, Copy / Paste flash,
-  Reset all; light theme `--border` `#b9b9b3` on white is 1.97:1 (below 3:1 for field edges; a token pass).
+  Reset all; light theme `--border` `#b9b9b3` on white is 1.97:1, dark `--border` on `--surface-2` 1.40:1 (below 3:1 for field edges; a token pass).
 - **Hardware look list** (look only): what the display shows on entering edit mode and whether a value falls back
   to the group name; small or big `c`/`o` in `Acc3`, `Enc1`, `notE`, `toGL`; whether 3-character codes sit left or
   right; how edit mode is entered and which group it edits; which controls the Global labels belong to; unplug

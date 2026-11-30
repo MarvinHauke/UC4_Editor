@@ -636,12 +636,8 @@ Cut 2026-11-26 (`/to-tickets`, approved by the user). Tracer bullets; each names
    three regexes); a one-end edit of a planned `PrGC` range moves the block (keeps its width, never reverses).
    Checks: model and storage tests, `npm run build`, lint.
 
-22. **Map stays put, on every row** (decisions 38, 39) — in work: uc4-ui · blocked by: none · one quiet Map button per row,
-    always shown, on line 1, open or closed;
-    armed "Cancel" in the same place · unit/component checks as they fit; browser list: top and right edge of Map equal
-    before and after opening (px), Map / Cancel / Esc from an open row, keyboard order and focus kept while opening and
-    arming, one right edge with Show, Pin and ✕, the → of a mapped row, 1024 px, both themes; 20 rows quiet
-    enough; text contrast of the quiet Map; messages arriving change no Map button.
+22. **Map stays put, on every row** (decisions 38, 39) — done 2026-11-30: uc4-ui (`89014a5`; reviewed; whole browser list
+   run by the architect: edges, keys, messages, long rows, 1024 px, both themes).
 
 ## Out of scope
 
