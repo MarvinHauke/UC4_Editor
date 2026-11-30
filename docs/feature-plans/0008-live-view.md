@@ -172,7 +172,10 @@ before it sends them, and the accepted ones are **waived**.
 - **Browser** (architect, MIDI stub): monitor rows, resize, Map with click and dimming, undo, Send dialog warnings.
   **Hardware list** (user, listen only): moving controls lights them, Map by touch, the switch offer.
 
-### Out of scope
+#23. **Cancel told from the frame** (decision 40) — in work: uc4-ui · blocked by: 22 · browser list: armed row closed and
+    open, plain and moved, in both themes; hover and focus on Cancel visible; nothing moves when arming.
+
+## Out of scope
 
 DAW feedback and the ARS rig (decision 16, later step), Learn (decision 9), check mode and the trainer (decision
 19), CC tables (plan 0013), any sending to the UC4 or to other devices, NRPN, recording or playback.
@@ -485,6 +488,11 @@ Facts the design rests on: the listen check (2026-11-16, below); the type lists 
     button jumped with the last-moved row, and a hover-only button has to be discovered and has no touch way in.
     Rejected: B, hover only (calmer, but hidden). Supersedes decision 34's "on hover and on the last-moved row" and
     decision 37's first point.
+
+40. **Cancel is not blue** (problem: user, 2026-11-30, from a screenshot; fix: architect, for the user to judge): the
+    armed row keeps its accent frame; its Cancel has the look of Show and Pin (`--surface-2`, `--border`, `--text`).
+    Why: button and frame touch and had one colour, so the button couldn't be told from the frame. Rejected: keeping
+    the blue button and dropping the frame (the frame marks the whole open row). Supersedes "armed stays blue" in 39.
 
 ## Open questions
 
