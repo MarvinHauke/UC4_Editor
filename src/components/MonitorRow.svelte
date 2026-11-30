@@ -42,7 +42,7 @@
 
 {#snippet mapBtn()}
   {#if onmap}
-    <button type="button" class="map" class:on={armed} aria-pressed={armed} aria-label={armed ? 'Cancel Map' : 'Map to a control'}
+    <button type="button" class="map" aria-pressed={armed} aria-label={armed ? 'Cancel Map' : 'Map to a control'}
       data-help={armed ? 'Map is armed: click a control, or move one on the UC4 · Esc or this button cancels' : 'Map: then click a control, or move one on the UC4, and it sends this message'} onclick={onmap}>{armed ? 'Cancel' : 'Map'}</button>
   {/if}
 {/snippet}
@@ -120,8 +120,6 @@
      One fixed width (46px, as Show, Pin and ✕, decision 25) fits both words, so neither edge moves when arming. */
   .map { position: absolute; top: 2px; right: var(--space-1); box-sizing: border-box; height: 24px; width: 46px; padding: 0; font: inherit; font-family: var(--font); color: var(--text-muted); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; }
   .map:hover, .map:focus-visible { color: var(--text); background: var(--accent-soft); }
-  /* Armed "Cancel": --text at rest; surface, border, hover and focus come from .map, so it looks like Show and Pin and stays apart from the row's accent frame (decision 40). */
-  .map.on { color: var(--text); }
   .map:focus-visible { outline: none; border-color: var(--accent); box-shadow: var(--focus-ring); }
   .details { grid-column: 1 / -1; padding: var(--space-1) 0 var(--space-2) var(--space-1); font-family: var(--font); cursor: default; }
   .src { min-height: 28px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 28px; }
