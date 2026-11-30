@@ -495,6 +495,10 @@ Facts the design rests on: the listen check (2026-11-16, below); the type lists 
     architect, they share its column and style): muted text at rest, `--text` and the hover fill on hover and keyboard
     focus. Cancel stays at `--text`: it is the one active button of an armed row.
 
+42. **Cancel is as quiet as Map** (user, 2026-11-30, from a screenshot: the brighter text isn't to their taste): muted text
+    at rest, brighter on hover and keyboard focus only; the frame alone marks the armed row. Supersedes the last
+    sentence of 41 and the `--text` of 40.
+
 ## Open questions
 
 Hints from the UC4 Configurator, not evidence ([other editors](../reference/other-uc4-editors.md), item 4): it
@@ -649,6 +653,8 @@ Cut 2026-11-26 (`/to-tickets`, approved by the user). Tracer bullets; each names
    run by the architect: edges, keys, messages, long rows, 1024 px, both themes).
 23. **Cancel told from the frame, quiet row buttons** (decisions 40, 41) — done 2026-11-30: uc4-ui (`9486e73`; reviewed with
    screenshots; browser-checked by the architect; not seen on the final code: 1024 px in light, armed open in light).
+24. **Cancel as quiet as Map** (decision 42) — in work: uc4-ui · blocked by: 23 · browser list: armed row closed and open in
+    both themes, hover and focus on Cancel, 1024 px in light (also closes step 23's open looks).
 
 ## Out of scope
 
