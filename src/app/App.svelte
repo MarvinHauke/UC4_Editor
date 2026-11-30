@@ -6,6 +6,7 @@
   import LibraryList from '../components/LibraryList.svelte';
   import DeviceView from '../components/DeviceView.svelte';
   import PropertyPanel from '../components/PropertyPanel.svelte';
+  import { armedMessage, helpLineText } from './helpLine.ts';
   import StatusBar from '../components/StatusBar.svelte';
   import Toolbar from '../components/Toolbar.svelte';
   import { GUIDE_URL } from './links';
@@ -188,8 +189,8 @@
   setContext(MAP_CONTEXT, mapUi);
   // Map by touch: the first UC4 message that matches a control while armed picks it.
   $effect(() => { if (live.armed !== null && live.touchTarget !== null) untrack(() => { mapFlow.touch(); }); });
-  // The result line goes when anything else changes the configuration (Undo would undo that instead).
-  $effect(() => { const c = store?.state.configuration; if (c !== undefined) mapFlow.changed(c); });
+  // The result line goes when any other history step happens (Undo would undo that instead).
+  $effect(() => { const c = store?.state.configuration; const step = store?.state.historyStep; if (c !== undefined && step !== undefined) mapFlow.changed(c, step); });
   $effect(() => { const rows = live.rows; untrack(() => { mapFlow.rowsChanged(rows); }); });
   $effect(() => {
     const state = store?.state;
@@ -300,13 +301,15 @@
   const listHelp = 'Setup list: the setups of the library, shown on the device · ↑ ↓ select a setup';
 
   const IDLE = 'Click a control to edit it · ? shows all keys · the book opens the guide · changes are saved automatically';
-  // A state message (problem, refused change, lowered number) overrides the element's help.
+  // While Map is armed its instruction (or a reason or result it points to) comes first; then a state message (problem, refused change,
+  // lowered number) overrides the element's help.
+  const armedText = $derived.by(() => { const row = live.rows.find((r) => r.key === live.armed); return row ? armedMessage(row) : null; });
   const helpLine = $derived.by(() => {
-    if (!store) return openError ?? 'Opening your library…';
-    const state = store.state;
-    // A save failure outranks a note about a file action.
-    if (state.saveStatus === 'failed' && state.message) return state.message;
-    return store.startMessage ?? state.message ?? help.text() ?? IDLE;
+    if (!store) return { text: openError ?? 'Opening your library…', accent: false };
+    return helpLineText({
+      saveFailed: store.state.saveStatus === 'failed', message: store.state.message ?? null, startMessage: store.startMessage ?? null,
+      armedMessage: armedText, help: help.text(), helpWhileArmed: help.whileArmed(), idle: IDLE,
+    });
   });
 </script>
 
@@ -336,7 +339,7 @@
   <TourOverlay {tour} onget={getSetups} profile={faderfoxUc4} />
   <WelcomeCard {welcome} profile={faderfoxUc4} />
   {#if store}<DumpGuide {dumpGuide} {device} {sender} profile={faderfoxUc4} />{/if}
-  <StatusBar help={helpLine} state={store?.state ?? null} onopenproblems={() => { warningsDialog.show(); }} switchUi={connOpen ? null : switchUi} warnings={store?.warnings ?? []} ignored={ignoredHere} onopenwarnings={() => { warningsDialog.show(); }}
+  <StatusBar help={helpLine.text} accent={helpLine.accent} state={store?.state ?? null} onopenproblems={() => { warningsDialog.show(); }} switchUi={connOpen ? null : switchUi} warnings={store?.warnings ?? []} ignored={ignoredHere} onopenwarnings={() => { warningsDialog.show(); }}
     exportWarnings={store?.startMessage !== undefined ? (store.exportNote?.count ?? 0) : 0} onopenexport={() => { const n = store?.exportNote; if (n) warningsDialog.show({ scope: n.scope === 'all' ? 'all' : 'this' }); }}
     waiting={notices.queue.length} onopenconnections={openConnections} />
 </div>

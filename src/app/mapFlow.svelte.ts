@@ -22,7 +22,7 @@ export interface MapLive {
   nextUnmapped(rowKey?: string): { key: string } | null;
 }
 export interface MapStore {
-  readonly state: { configuration: unknown; selection: { setupId: string; encoderGroup: number; faderButtonGroup: number; control?: { area: ControlArea; index: number } | null } };
+  readonly state: { configuration: unknown; historyStep: number; selection: { setupId: string; encoderGroup: number; faderButtonGroup: number; control?: { area: ControlArea; index: number } | null } };
   /** A refusal comes back with a `message` and changes nothing. */
   setControl(address: ControlAddress, control: AnyControl, selection?: SelectionChange): { message?: string } | undefined | unknown;
   selectControl(control: { area: ControlArea; index: number }): unknown;
@@ -42,15 +42,11 @@ export interface MapResult {
   undoable: boolean;
   /** Where the row went, for Undo to forget it. */
   rowKey: string | null;
-  /** The configuration after the edit: a later change ends the line, because Undo would undo something else. */
-  configuration: unknown;
+  /** The library's history step when the line was shown: any other step (edit, ignore, switch, undo) ends it, because Undo would undo something else. */
+  step: number;
   /** A reset took the row's mark away: Undo from this line puts it back. */
   restoreMark?: { rowKey: string; controlId: string; mark: { ref: { setupId: string; area: ControlArea; group: number; index: number }; sent: string } };
 }
-
-export const RESULT_MS = 12000;
-
-const place = (x: MapStore['state']): string => `${x.selection.setupId}|${x.selection.encoderGroup}|${x.selection.faderButtonGroup}|${x.selection.control?.area ?? ''}|${x.selection.control?.index ?? ''}`;
 
 export function createMapFlow(options: {
   live: MapLive;
@@ -58,10 +54,8 @@ export function createMapFlow(options: {
   spotRelative: () => boolean;
   /** After a CC went onto a button: open the property panel with Upper focused (decision 17). */
   focusUpper: () => void;
-  ms?: number;
 }) {
   const { live } = options;
-  const ms = options.ms ?? RESULT_MS;
   let result = $state.raw<MapResult | null>(null);
   /** The row to work on next (the next unmapped one), marked in the list. */
   let nextKey = $state<string | null>(null);
@@ -72,35 +66,35 @@ export function createMapFlow(options: {
   // A Redo after an Undo puts the mapping back but not its mark (the row's mark is a note, not state of the library).
   const sentBy = (c: { type?: string; channel?: number; number?: number; lower?: number; upper?: number } | null): string =>
     c ? `${c.type}|${c.channel}|${c.number}${c.type === 'PrGC' ? `|${c.lower}|${c.upper}` : ''}` : '';
-  let timer: ReturnType<typeof setTimeout> | null = null;
-  const stop = (): void => { if (timer !== null) { clearTimeout(timer); timer = null; } };
-  const show = (r: MapResult): void => { stop(); result = r; timer = setTimeout(() => { result = null; timer = null; }, ms); };
+  // The result stays until the next change or the next Map (decision 43): no timer. A switch offer only hides it in the status bar.
+  const show = (r: MapResult): void => { result = r; };
 
   function apply(rowKey: string, plan: MapPlan, selection: SelectionChange): void {
     const store = options.store();
     if (!store) return;
-    if (!plan.ok) { show({ text: plan.reason, alsoSentBy: [], notes: [], error: true, undoable: false, rowKey: null, configuration: null }); return; }
+    if (!plan.ok) { show({ text: plan.reason, alsoSentBy: [], notes: [], error: true, undoable: false, rowKey: null, step: store.state.historyStep }); return; }
     const p: PlanOk = plan;
     const e = p.edit;
     const address: ControlAddress = { setupId: e.setupId, area: e.area, group: e.group, index: e.index };
     const before = store.state;
-    const was = { configuration: before.configuration, place: place(before) };
+    const was = { configuration: before.configuration, step: before.historyStep };
     const answer = store.setControl(address, e.control, selection) as { message?: string } | undefined;
     // The library refuses with a message and changes nothing: say so, claim no edit, keep Map armed to pick another control.
     if (answer && typeof answer === 'object' && typeof answer.message === 'string' && answer.message !== '') {
-      show({ text: answer.message, alsoSentBy: [], notes: [], error: true, undoable: false, rowKey: null, configuration: null });
+      show({ text: answer.message, alsoSentBy: [], notes: [], error: true, undoable: false, rowKey: null, step: store.state.historyStep });
       return;
     }
     // A control that already sends the message makes no undo entry (unless the selection moved): then there is nothing to undo.
     const after = store.state;
-    const undoable = after.configuration !== was.configuration || place(after) !== was.place;
+    const configChanged = after.configuration !== was.configuration;
+    const undoable = after.historyStep !== was.step;
     live.markMapped(rowKey, controlId(e.setupId, e.area, e.group, e.index));
     marks.set(rowKey, { ref: address, sent: sentBy(e.control) });
     nextKey = live.nextUnmapped(rowKey)?.key ?? null;
     live.disarm();
     show({
-      text: undoable ? p.resultText : p.resultText.replace(' now sends ', ' already sends '),
-      alsoSentBy: p.alsoSentBy, notes: p.notes, error: false, undoable, rowKey, configuration: after.configuration,
+      text: configChanged ? p.resultText : p.resultText.replace(' now sends ', ' already sends '),
+      alsoSentBy: p.alsoSentBy, notes: p.notes, error: false, undoable, rowKey, step: after.historyStep,
     });
     if (p.focusUpper) queueMicrotask(options.focusUpper);
   }
@@ -112,7 +106,7 @@ export function createMapFlow(options: {
     /** The row's Map button: arms it, or cancels when it is the armed one. */
     toggle(rowKey: string): void {
       if (live.armed === rowKey) { live.disarm(); return; }
-      stop(); result = null;
+      result = null;
       live.armMap(rowKey);
     },
     /** Esc, Map again, a click on empty space. */
@@ -140,7 +134,7 @@ export function createMapFlow(options: {
     },
     undo(): void {
       const r = result;
-      stop(); result = null;
+      result = null;
       if (!r?.undoable) return;
       if (r.rowKey) { live.markMapped(r.rowKey, null); marks.delete(r.rowKey); }
       nextKey = null;
@@ -154,14 +148,14 @@ export function createMapFlow(options: {
       for (const key of [...marks.keys()]) if (!keys.has(key)) marks.delete(key);
       if (result?.restoreMark && !keys.has(result.restoreMark.rowKey)) { const { restoreMark: _gone, ...rest } = result; result = rest; }
     },
-    /** The configuration now: any change other than the mapping itself ends the result line. */
-    changed(configuration: unknown): void {
+    /** The configuration and history step now: any history step other than the mapping itself ends the result line; marks follow the configuration. */
+    changed(configuration: unknown, step: number): void {
       // A row's "→ control" mark only stays while that control still sends what it was mapped to.
       const readable = Array.isArray((configuration as Uc4Config | null)?.setups);
       for (const [key, m] of readable ? [...marks] : []) {
         if (sentBy(readControl(configuration as Uc4Config, m.ref)) !== m.sent) { marks.delete(key); live.markMapped(key, null); }
       }
-      if (result && !result.error && configuration !== result.configuration) { stop(); result = null; }
+      if (result && step !== result.step) result = null;
     },
     /**
      * The ✕ on a mapped row's target (decision 26): the whole control back to its factory settings, ONE undo step with the selection;
@@ -171,26 +165,25 @@ export function createMapFlow(options: {
       const store = options.store();
       if (!store) return;
       const plan = factoryReset(store.state.configuration as Uc4Config, ref, ref.name);
-      if (!plan) { show({ text: `${ref.name} has no factory settings to go back to`, alsoSentBy: [], notes: [], error: true, undoable: false, rowKey: null, configuration: null }); return; }
+      if (!plan) { show({ text: `${ref.name} has no factory settings to go back to`, alsoSentBy: [], notes: [], error: true, undoable: false, rowKey: null, step: store.state.historyStep }); return; }
       const toEncoder = isEncoderArea(ref.area);
       const selection: SelectionChange = { setupId: ref.setupId, ...(toEncoder ? { encoderGroup: ref.group } : { faderButtonGroup: ref.group }), control: { area: ref.area, index: ref.index } };
-      const before = store.state.configuration, placeBefore = place(store.state);
+      const before = store.state.configuration, stepBefore = store.state.historyStep;
       const answer = store.setControl({ setupId: ref.setupId, area: ref.area, group: ref.group, index: ref.index }, plan.control, selection) as { message?: string } | undefined;
       if (answer && typeof answer === 'object' && typeof answer.message === 'string' && answer.message !== '') {
-        show({ text: answer.message, alsoSentBy: [], notes: [], error: true, undoable: false, rowKey: null, configuration: null });
+        show({ text: answer.message, alsoSentBy: [], notes: [], error: true, undoable: false, rowKey: null, step: store.state.historyStep });
         return;
       }
       const prior = marks.get(rowKey);
       live.markMapped(rowKey, null); marks.delete(rowKey);
       // A control already at factory makes no undo entry (unless the selection moved): say so, offer no Undo.
       const changed = store.state.configuration !== before;
-      const undoable = changed || place(store.state) !== placeBefore;
+      const undoable = store.state.historyStep !== stepBefore;
       show({
-        text: changed ? plan.text : `${ref.name} is already factory`, alsoSentBy: [], notes: [], error: false, undoable, rowKey, configuration: store.state.configuration,
+        text: changed ? plan.text : `${ref.name} is already factory`, alsoSentBy: [], notes: [], error: false, undoable, rowKey, step: store.state.historyStep,
         ...(prior ? { restoreMark: { rowKey, controlId: controlId(ref.setupId, ref.area, ref.group, ref.index), mark: prior } } : {}),
       });
     },
-    dismiss(): void { stop(); result = null; },
   };
 }
 export type MapFlow = ReturnType<typeof createMapFlow>;

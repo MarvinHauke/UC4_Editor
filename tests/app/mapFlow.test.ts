@@ -21,21 +21,21 @@ function setup(plan: MapPlan, touch: TouchTarget | null = null, behave: { refuse
     nextUnmapped: () => ({ key: 'next' }),
   };
   const configuration = { v: 1 };
-  const state = { configuration: configuration as unknown, selection: { setupId: 's1', encoderGroup: 0, faderButtonGroup: 1, control: null as { area: 'encoders'; index: number } | null } };
+  const state = { configuration: configuration as unknown, historyStep: 0, selection: { setupId: 's1', encoderGroup: 0, faderButtonGroup: 1, control: null as { area: 'encoders'; index: number } | null } };
   const store: MapStore = {
     state,
     setControl: (a, c, sel) => {
       calls.push(`set ${a.area} ${a.group} ${a.index} ${JSON.stringify(sel)}`);
       if (behave.refuse) return { message: behave.refuse };
-      if (!behave.nothingChanges) state.configuration = { v: 2 }; // an edit makes a new configuration
-      if (behave.moveSelection) state.selection.control = { area: 'encoders', index: 2 };
+      if (!behave.nothingChanges) { state.configuration = { v: 2 }; state.historyStep++; } // an edit makes a new configuration and a history step
+      if (behave.moveSelection) { state.selection.control = { area: 'encoders', index: 2 }; state.historyStep++; }
       return undefined;
     },
     selectControl: () => {},
     undo: () => { calls.push('undo'); },
   };
   const focus = vi.fn();
-  const flow = createMapFlow({ live, store: () => store, spotRelative: () => false, focusUpper: focus, ms: 1000 });
+  const flow = createMapFlow({ live, store: () => store, spotRelative: () => false, focusUpper: focus });
   return { flow, calls, live, focus, configuration, state };
 }
 
@@ -94,6 +94,32 @@ describe('what the library says', () => {
     t.flow.undo();
     expect(t.calls).not.toContain('undo');
   });
+  it('a refusal stays through Cancel and goes with the next change', () => {
+    const t = setup(ok(), null, { refuse: 'no' });
+    t.flow.toggle('r'); t.flow.click('encoders', 2);
+    t.flow.cancel();
+    t.flow.changed(t.state.configuration, t.state.historyStep);
+    expect(t.flow.result).not.toBeNull();
+    t.state.historyStep++; t.flow.changed({ edited: true }, t.state.historyStep);
+    expect(t.flow.result).toBeNull();
+  });
+  it('the result ends when the history moves at all, even with the same configuration (Ignore, a switch, Undo of a selection)', () => {
+    const t = setup(ok());
+    t.flow.toggle('r'); t.flow.click('encoders', 2);
+    t.flow.changed(t.state.configuration, t.state.historyStep); // a plain select changes no step
+    expect(t.flow.result).not.toBeNull();
+    t.state.historyStep++; // Ignore, an accepted switch, a Cmd-Z: a step, the same configuration object
+    t.flow.changed(t.state.configuration, t.state.historyStep);
+    expect(t.flow.result).toBeNull();
+  });
+  it('a selection-only result ends when Cmd-Z takes the selection step back', () => {
+    const t = setup(ok({ changed: false }), null, { nothingChanges: true, moveSelection: true });
+    t.flow.toggle('r'); t.flow.click('encoders', 2);
+    expect(t.flow.result?.undoable).toBe(true);
+    t.state.historyStep++;
+    t.flow.changed(t.state.configuration, t.state.historyStep);
+    expect(t.flow.result).toBeNull();
+  });
   it('a control that already sends it makes no undo entry: the line says so and offers no Undo', () => {
     const t = setup(ok({ changed: false }), null, { nothingChanges: true });
     t.flow.toggle('r');
@@ -101,6 +127,11 @@ describe('what the library says', () => {
     expect(t.flow.result).toMatchObject({ error: false, undoable: false, text: 'Enc3 · EG1 already sends CC 74 ch 2' });
     t.flow.undo(); // must not undo the user's previous edit
     expect(t.calls).not.toContain('undo');
+  });
+  it('the selection moving alone still says "already sends" and keeps Undo for the selection step', () => {
+    const t = setup(ok({ changed: false }), null, { nothingChanges: true, moveSelection: true });
+    t.flow.toggle('r'); t.flow.click('encoders', 2);
+    expect(t.flow.result).toMatchObject({ undoable: true, text: 'Enc3 · EG1 already sends CC 74 ch 2' });
   });
   it('an edit is undoable', () => {
     const t = setup(ok());
@@ -115,26 +146,26 @@ describe('marks that no longer hold', () => {
   it('is taken back when the control no longer sends what the row was mapped to (an undo by another route)', () => {
     const t = setup(ok({ edit: { ...edit, control: mapped as never } }));
     t.flow.toggle('r'); t.flow.click('encoders', 2);
-    t.flow.changed(sending(mapped)); // still sends it: the mark stays
+    t.flow.changed(sending(mapped), t.state.historyStep); // still sends it: the mark stays
     expect(t.calls.filter((c) => c === 'mapped r null')).toHaveLength(0);
-    t.flow.changed(sending({ type: 'CCAb', channel: 1, number: 10 })); // undone
+    t.flow.changed(sending({ type: 'CCAb', channel: 1, number: 10 }), t.state.historyStep); // undone
     expect(t.calls.filter((c) => c === 'mapped r null')).toHaveLength(1);
-    t.flow.changed(sending({ type: 'CCAb', channel: 1, number: 11 }));
+    t.flow.changed(sending({ type: 'CCAb', channel: 1, number: 11 }), t.state.historyStep);
     expect(t.calls.filter((c) => c === 'mapped r null')).toHaveLength(1); // only once
   });
   it('counts Upper for a program change: another program no longer matches the row', () => {
     const prog = { type: 'PrGC', channel: 1, number: 64, lower: 0, upper: 5 };
     const t = setup(ok({ edit: { ...edit, control: prog as never } }));
     t.flow.toggle('r'); t.flow.click('encoders', 2);
-    t.flow.changed(sending({ ...prog } as never));
+    t.flow.changed(sending({ ...prog } as never), t.state.historyStep);
     expect(t.calls.some((c) => c === 'mapped r null')).toBe(false);
-    t.flow.changed(sending({ ...prog, upper: 9 } as never));
+    t.flow.changed(sending({ ...prog, upper: 9 } as never), t.state.historyStep);
     expect(t.calls.some((c) => c === 'mapped r null')).toBe(true);
   });
   it('stays when only another property of the control changed (Upper after a CC onto a button)', () => {
     const t = setup(ok({ edit: { ...edit, control: mapped as never } }));
     t.flow.toggle('r'); t.flow.click('encoders', 2);
-    t.flow.changed(sending({ ...mapped }));
+    t.flow.changed(sending({ ...mapped }), t.state.historyStep);
     expect(t.calls.some((c) => c === 'mapped r null')).toBe(false);
   });
 });
@@ -182,16 +213,18 @@ describe('the result line', () => {
     expect(t.flow.result).toBeNull();
     expect(t.flow.nextKey).toBeNull();
   });
-  it('goes when the configuration changes by anything else, and after a while', () => {
+  it('goes when the configuration changes by anything else or the next Map is armed, never by time', () => {
     vi.useFakeTimers();
     const t = setup(ok());
     t.flow.toggle('r'); t.flow.click('encoders', 2);
-    t.flow.changed(t.state.configuration);
+    t.flow.changed(t.state.configuration, t.state.historyStep);
+    vi.advanceTimersByTime(10 * 60 * 1000);
     expect(t.flow.result).not.toBeNull();
-    t.flow.changed({ edited: true });
+    t.state.historyStep++; t.flow.changed({ edited: true }, t.state.historyStep);
     expect(t.flow.result).toBeNull();
     t.flow.toggle('r2'); t.flow.click('encoders', 2);
-    vi.advanceTimersByTime(1001);
+    expect(t.flow.result).not.toBeNull();
+    t.flow.toggle('r3');
     expect(t.flow.result).toBeNull();
     vi.useRealTimers();
   });

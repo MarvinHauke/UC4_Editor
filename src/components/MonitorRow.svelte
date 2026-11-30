@@ -42,7 +42,7 @@
 
 {#snippet mapBtn()}
   {#if onmap}
-    <button type="button" class="map" aria-pressed={armed} aria-label={armed ? 'Cancel Map' : 'Map to a control'}
+    <button type="button" class="map" aria-label={armed ? 'Cancel Map' : 'Map to a control'}
       data-help={armed ? 'Map is armed: click a control, or move one on the UC4 · Esc or this button cancels' : 'Map: then click a control, or move one on the UC4, and it sends this message'} onclick={onmap}>{armed ? 'Cancel' : 'Map'}</button>
   {/if}
 {/snippet}

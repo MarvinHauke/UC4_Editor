@@ -105,6 +105,7 @@
   aria-pressed={selected}
   aria-label="{name}, {`${type} ${number}`.trim()}{liveText ? `, live ${liveText}` : ''}{problemCount > 0 ? `, ${problemCount} problems` : ''}{warningCount > 0 ? `, ${warningCount} warnings` : ''}"
   data-help={help}
+  data-help-armed={mapState && !mapState.ok ? '' : undefined}
   onclick={(e) => { onselect(e.shiftKey); }}
   onkeydown={key}
   onfocus={onfocused}

@@ -8,6 +8,10 @@ export function createHelp() {
     text(): string | null {
       return (hover?.isConnected ? hover : focus)?.getAttribute('data-help') ?? null;
     },
+    /** True when the current help text speaks while Map is armed (a dimmed control's reason, the result item). */
+    whileArmed(): boolean {
+      return (hover?.isConnected ? hover : focus)?.hasAttribute('data-help-armed') ?? false;
+    },
     /** Listens on the document; returns the cleanup. */
     attach(): () => void {
       // A gap between elements keeps the last text (UX checklist 11): only entering an element with help changes it.
