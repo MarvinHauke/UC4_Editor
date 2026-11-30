@@ -12,9 +12,10 @@ _Last updated: 2026-11-30 (0014 draft, done rule, 0008 browser checks open). Bef
 - **0008 live view** (user, 2026-11-26, branch `feat/live-view`, local): monitor, matching, pins, Follow, switch offer,
   warnings with waivers and the Problems and warnings dialog, Map by click and by touch, clearing a colliding
   mapping (decisions 3–28). Steps 1–12 built and browser-checked; the code review's 9 findings fixed (decision 27);
-  1572 tests. **PR #2** opened 2026-11-27 (user's word), not merged. **Open browser checks (architect;
-  Chrome extension not connected 2026-11-30):** the "● n problems" button, Connect from the dump guide, ✕ on an
-  already-factory control (unit-tested). Until they are run, the steps they belong to are not done. Later: monitor sorting (decision 25 Q5), a control label field,
+  1572 tests. **PR #2** opened 2026-11-27 (user's word), not merged. Browser-checked 2026-11-30: the "● 1 problem"
+  button (dialog, Show, gone after the fix) and ✕ on an already-factory control. **Open browser check:** Connect from
+  the dump guide (`?midi=fake` is always connected); its step is not done. Nits found: Map says "now sends" when only
+  the selection moved; "The file has 1 problem. They are loaded…" and "1 problem found; they are marked". Later: monitor sorting (decision 25 Q5), a control label field,
   DAW feedback, Learn, check mode (decisions 16, 9, 19).
 - **Local branches, not pushed** (user tries first, 0010 decision 7): `fix/guide-and-dump-overlay` →
   `feat/onboarding` (0012, welcome card `d6b7a9f`) → `feat/compact-dumps` (0010 step 6 in work).

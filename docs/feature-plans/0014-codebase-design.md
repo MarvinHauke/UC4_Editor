@@ -16,7 +16,8 @@ user can do; buttons may look more alike.
    wrapping and size in one place, judged with `uc4-ui-design`.
 2. **One `FakeInput`.** `src/app/devMidi.ts` and `tests/midi/fakeMidi.ts` each have one. They differ: the tests' also
    counts `open()` calls and listeners, sends raw data and allows a null name. Propose one class with the tests'
-   extras, still never in a production build.
+   extras, still never in a production build. Let `?midi=fake` also start
+   unconnected or denied, so Connect can be browser-checked without a real port.
 3. **Module splits**, with `codebase-design`: `src/live/session.ts` (580 lines) and `src/storage/library.ts` (1514).
 4. **Module size as a branch-review point:** the reviewer names modules that grew across the branch.
 5. **Cost per edit**, measured before anything is optimised. Architect, 2026-11-30, 300 edits and 200 undos on

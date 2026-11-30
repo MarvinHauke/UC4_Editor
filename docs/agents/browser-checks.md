@@ -7,7 +7,9 @@ check at a time; the architect hands out the turn.
 
 - `http://localhost:5173/?midi=fake` gives two fake inputs, "Faderfox UC4" (`'uc4'`) and "Test Synth" (`'synth'`),
   and no outputs, so nothing can reach a real UC4. Every check that touches Send, Map or the monitor runs here; a
-  page without `?midi=fake` may hold a real port.
+  page without `?midi=fake` may hold a real port. It connects as it loads when Chrome has already granted MIDI (so
+  it did on 2026-11-30), before a script can replace anything: open it only when the user says so.
+- `http://[::1]:5173/?midi=fake` is the same app with its own storage: use it for imports and anything that replaces the library.
 - Open a new tab for the check and close it at the end. A reload empties the monitor (the dev server reloads on a
   builder's save too): send the messages and read the result in one script.
 
