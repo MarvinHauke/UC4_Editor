@@ -679,7 +679,7 @@ Cut 2026-11-26 (`/to-tickets`, approved by the user). Tracer bullets; each names
 24. **Cancel as quiet as Map** (decision 42) — done 2026-11-30: uc4-ui (`7e94616`; reviewed with screenshots; browser-checked
    by the architect; hover and focus in light not repeated: they are Map's own rule now).
 25. **Map in the status bar** (decision 43) — done 2026-11-30: uc4-model (`4e00977`, `historyStep`), uc4-ui (`74bc99c`; reviewed
-   with screenshots; whole browser list run by the architect). At 1024 px a refusal cuts the instruction; the longest
+   with screenshots; browser list run by the architect; the result's names by mouse hover not seen, by focus yes). At 1024 px a refusal cuts the instruction; the longest
    one (poly aftertouch) leaves it 142 px.
 
 ## Out of scope
