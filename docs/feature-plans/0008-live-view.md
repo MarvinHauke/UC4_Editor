@@ -515,6 +515,11 @@ Facts the design rests on: the listen check (2026-11-16, below); the type lists 
       instruction. Cost: a file note that arrives while Map is armed shows once it ends.
     - **"already sends"** whenever the control's configuration didn't change, also when the selection moved.
     - The armed Cancel drops `aria-pressed` (a screen reader said "Cancel Map, pressed").
+    - **A history step counter** (architect, 2026-11-30, reviewer's finding): `LibraryState.historyStep`, in memory only,
+      rises on every push, undo and redo of the undo history and on nothing else. A result (refusals too) ends when it
+      differs from the result's own. Why: Ignore and an accepted switch are undo steps that leave the configuration
+      unchanged, so the result's Undo would have taken those back. Rejected: a counter around the app's commands (it
+      also counts plain selects).
     - The switch offer and its Back note stay above the list.
 
 ## Open questions
@@ -673,7 +678,7 @@ Cut 2026-11-26 (`/to-tickets`, approved by the user). Tracer bullets; each names
    screenshots; browser-checked by the architect; 1024 px and armed open in light seen with step 24).
 24. **Cancel as quiet as Map** (decision 42) — done 2026-11-30: uc4-ui (`7e94616`; reviewed with screenshots; browser-checked
    by the architect; hover and focus in light not repeated: they are Map's own rule now).
-25. **Map in the status bar** (decision 43) — in work: uc4-ui · blocked by: 24 · checks: unit tests for the help line's priority
+25. **Map in the status bar** (decision 43) — in work: uc4-model (`historyStep`), then uc4-ui · blocked by: 24 · checks: unit tests for the help line's priority
     and "already sends"; browser list: rows don't move on Map, mapping, refusal, Undo and Cancel (px); instruction kept
     while hovering elsewhere, reason over a dimmed control; result with also-sent-by names on hover and focus, Undo by
     mouse and keyboard; Map by touch; Esc; with Connections folded and an offer; longest texts at 1024 px; both themes.
