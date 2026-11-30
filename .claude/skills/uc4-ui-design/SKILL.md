@@ -45,7 +45,7 @@ still readable; a disabled control looks disabled, not invisible.
 **Calm.** Motion only answers an event (a dump arriving pulses once) and respects `prefers-reduced-motion`.
 Nothing opens, moves or takes focus by itself while the user edits.
 
-## The user's taste (2026-11-16/17)
+## The user's taste (since 2026-11-16)
 
 - A clean, quiet page; information where it belongs (the dump notice lives in Connections, not in the status bar).
 - The connection to the UC4 is prominent: the strip on the far left, its state in words and colour.
@@ -53,6 +53,8 @@ Nothing opens, moves or takes focus by itself while the user edits.
 - Icons where the words live in the tooltip (download icon beside `×` on kept dumps); text buttons where the user
   is asked to act (Review / Export .syx / Dismiss on a new dump).
 - Room between text and icon buttons (the Connections column went from 240 to 280 px for it, and to 320 px for the one-line monitor rows, 2026-11-26).
+- Row buttons share one quiet look: muted text at rest, brighter on hover and keyboard focus only. A row's state
+  (armed, last moved, open) shows on the row, by frame or band, and leaves its buttons as they are (2026-11-30).
 - The user changes their mind on placement after seeing it: show it, then ask.
 
 ## Reviewing a UI change
