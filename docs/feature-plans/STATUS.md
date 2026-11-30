@@ -17,6 +17,7 @@ _Last updated: 2026-11-30 (0014 draft, done rule, 0008 browser checks open). Bef
   the dump guide (`?midi=fake` is always connected); its step is not done. Nits found: Map says "now sends" when only
   the selection moved; "The file has 1 problem. They are loaded…" and "1 problem found; they are marked". Later: monitor sorting (decision 25 Q5), a control label field,
   DAW feedback, Learn, check mode (decisions 16, 9, 19).
+- **0008 step 22** (decision 38, Map stays on the first line): uc4-ui, on `feat/live-view`, local.
 - **Local branches, not pushed** (user tries first, 0010 decision 7): `fix/guide-and-dump-overlay` →
   `feat/onboarding` (0012, welcome card `d6b7a9f`) → `feat/compact-dumps` (0010 step 6 in work).
 - **Public:** `MarvinHauke/UC4_Editor` (PR #1 merged and deployed 2026-11-26; the old repo is `UC4_Editor-workshop`).

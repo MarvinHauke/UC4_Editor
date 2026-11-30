@@ -475,6 +475,10 @@ Facts the design rests on: the listen check (2026-11-16, below); the type lists 
    - **Relative spotting needs 3 messages** (`spotRelativeType`): one button press sends one value and says nothing
      about `CCr1` or `CCr2`.
 
+38. **Map stays on the first line** (user, 2026-11-30, from a screenshot): opening a row leaves its [Map] where it is on
+    the closed row, shown for as long as the row is open; the "From …" line has no button. Why: Map jumped down next to
+    the line above Show. Supersedes the place of Map in decision 25 ("Row details").
+
 ## Open questions
 
 Hints from the UC4 Configurator, not evidence ([other editors](../reference/other-uc4-editors.md), item 4): it
@@ -624,6 +628,11 @@ Cut 2026-11-26 (`/to-tickets`, approved by the user). Tracer bullets; each names
    (replaces the `area === 'encoders' || area === 'pushButtons'` copies) and one control-path parse/format (replaces
    three regexes); a one-end edit of a planned `PrGC` range moves the block (keeps its width, never reverses).
    Checks: model and storage tests, `npm run build`, lint.
+
+22. **Map stays put** (decision 38) — in work: uc4-ui · blocked by: none · one Map button per row, on line 1, open or closed;
+    armed "Cancel" in the same place · unit/component checks as they fit; browser list: top and right edge of Map equal
+    before and after opening (px), Map / Cancel / Esc from an open row, keyboard order and focus kept while opening and
+    arming, one right edge with Show, Pin and ✕, the → of a mapped row, 1024 px, both themes.
 
 ## Out of scope
 
