@@ -479,6 +479,13 @@ Facts the design rests on: the listen check (2026-11-16, below); the type lists 
     the closed row, shown for as long as the row is open; the "From …" line has no button. Why: Map jumped down next to
     the line above Show. Supersedes the place of Map in decision 25 ("Row details").
 
+39. **Map on every row, quiet** (user, 2026-11-30, option A of two): every row shows [Map] at the right, in the same
+    place, with a thin border and muted text; hover or keyboard focus gives it the normal text colour and the hover
+    fill; armed stays blue and reads "Cancel". The last-moved and next-to-map rows keep only their marks. Why: the
+    button jumped with the last-moved row, and a hover-only button has to be discovered and has no touch way in.
+    Rejected: B, hover only (calmer, but hidden). Supersedes decision 34's "on hover and on the last-moved row" and
+    decision 37's first point.
+
 ## Open questions
 
 Hints from the UC4 Configurator, not evidence ([other editors](../reference/other-uc4-editors.md), item 4): it
@@ -629,10 +636,12 @@ Cut 2026-11-26 (`/to-tickets`, approved by the user). Tracer bullets; each names
    three regexes); a one-end edit of a planned `PrGC` range moves the block (keeps its width, never reverses).
    Checks: model and storage tests, `npm run build`, lint.
 
-22. **Map stays put** (decision 38) — in work: uc4-ui · blocked by: none · one Map button per row, on line 1, open or closed;
+22. **Map stays put, on every row** (decisions 38, 39) — in work: uc4-ui · blocked by: none · one quiet Map button per row,
+    always shown, on line 1, open or closed;
     armed "Cancel" in the same place · unit/component checks as they fit; browser list: top and right edge of Map equal
     before and after opening (px), Map / Cancel / Esc from an open row, keyboard order and focus kept while opening and
-    arming, one right edge with Show, Pin and ✕, the → of a mapped row, 1024 px, both themes.
+    arming, one right edge with Show, Pin and ✕, the → of a mapped row, 1024 px, both themes; 20 rows quiet
+    enough; text contrast of the quiet Map; messages arriving change no Map button.
 
 ## Out of scope
 
